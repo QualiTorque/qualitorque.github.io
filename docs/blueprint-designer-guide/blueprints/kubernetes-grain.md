@@ -16,7 +16,7 @@ The following tools and technologies are installed out of the box on our agents 
 
 ## Namespace considerations
 
-:::warning Important
+:::warning[Important]
 * The target namespace must exist in the cluster prior to deployment
 * The namespace must not be equal to the namespaces used by Torque for agent deployments
 * Ensure the service account has sufficient permissions to create/read/delete everything in the manifest, including secrets and volumes
@@ -95,6 +95,20 @@ Please see [the grain source](/blueprint-designer-guide/blueprints/blueprints-ya
 The agent executing the Kubernetes grain must have access to the target Kubernetes cluster and appropriate permissions to deploy resources in the specified namespace.
 
 Please see [the grain agent](/blueprint-designer-guide/blueprints/blueprints-yaml-structure#agent) for more details.
+
+### `target`
+
+As an alternative to `agent`, you can set `target` to a Provider from the Resources Inventory, which supplies both the agent and credentials in one selection. Provide only one of `agent` or `target`. Please see [the grain target](/blueprint-designer-guide/blueprints/blueprints-yaml-structure#target) for more details.
+
+```yaml
+grains:
+  web_app:
+    kind: kubernetes
+    spec:
+      source: ..
+      target:
+        name: '{{ .inputs.Target }}'
+```
 
 ### `target-namespace`
 

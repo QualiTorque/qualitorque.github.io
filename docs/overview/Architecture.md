@@ -5,7 +5,7 @@ sidebar_position: 6
 
 # Architecture
 
-![Locale Dropdown](/img/torque-arch.png)
+![Locale Dropdown](/img/arch.png)
 
 Torque is a comprehensive environment-as-a-service platform designed to bridge the gap between infrastructure complexity and user accessibility. The platform operates across three core domains that work together to deliver governed, self-service infrastructure and application deployment capabilities.
 
@@ -24,9 +24,9 @@ The curation domain focuses on connecting to existing automation and Infrastruct
 The operation domain leverages Quali agents deployed on customer premises (or Quali-managed) to handle resource provisioning, environment state management, and lifecycle orchestration with governed access controls.
 
 **Key Capabilities:**
-- **Torque Execution Agents**: Lightweight, container-based instances deployed on Kubernetes clusters or Docker hosts that communicate with Torque backend to execute deployment tasks
-  - **Agent Deployment Options**: [Amazon EKS](https://aws.amazon.com/eks/), [Azure Kubernetes Service](https://azure.microsoft.com/en-us/products/kubernetes-service), [Google GKE](https://cloud.google.com/kubernetes-engine), [Oracle OKE](https://www.oracle.com/cloud/cloud-native/container-engine-kubernetes/), self-managed Kubernetes, and Docker hosts (on-premises)
-  - **Built-in Quali Agent**: Pre-configured execution agent for [Terraform](/blueprint-designer-guide/blueprints/terraform-grain.md) and [AWS CloudFormation](/blueprint-designer-guide/blueprints/cloudformation-grain.md) deployments without requiring custom agent deployment
+- **Torque Agents**: Lightweight, container-based instances deployed on Kubernetes clusters or Docker hosts that communicate with the Torque backend to execute environment tasks
+  - **Agent Hosting Options**: [Amazon EKS](https://aws.amazon.com/eks/), [Azure Kubernetes Service](https://azure.microsoft.com/en-us/products/kubernetes-service), [Google GKE](https://cloud.google.com/kubernetes-engine), [Oracle OKE](https://www.oracle.com/cloud/cloud-native/container-engine-kubernetes/), self-managed Kubernetes, and Docker hosts (on-premises)
+  - **Built-in Quali Agent**: A pre-configured agent for [Terraform](/blueprint-designer-guide/blueprints/terraform-grain.md) and [AWS CloudFormation](/blueprint-designer-guide/blueprints/cloudformation-grain.md) environments, requiring no custom agent setup
 - **Environment Lifecycle Management**: Complete state management from provisioning through decommissioning
 - **Day-2 Operations**: Ongoing environment management including updates, drift detection, and maintenance workflows
 - **Governed Access**: Role-based access controls and policy enforcement throughout the operational lifecycle
@@ -86,7 +86,7 @@ Automated notifications for environment lifecycle events through:
 
 ### Developer Tools
 - **CI/CD Integration**: [Azure DevOps](/eco-system/ci-cd-tooling/azure-devops.md), [CircleCI](/eco-system/ci-cd-tooling/circle-ci.md), [Jenkins](/eco-system/ci-cd-tooling/jenkins.md), [GitHub Actions](/eco-system/ci-cd-tooling/github-actions.md), [Spinnaker](/eco-system/ci-cd-tooling/spinnaker.md), TeamCity, Bamboo CI
-- **Development Interface**: [VSCode Extension](/eco-system/dev-tools/vs-plugin.md), [Torque CLI](/eco-system/dev-tools/torque-cli.md), comprehensive [REST API](/rest-api/rest-api.md)
+- **Development Interface**: [VSCode Extension](/eco-system/dev-tools/vs-plugin.md), [Torque CLI](/eco-system/dev-tools/cli.md), comprehensive [REST API](/rest-api/rest-api.md)
 
 ### ITSM Integration
 Enterprise-grade integration with IT Service Management platforms:

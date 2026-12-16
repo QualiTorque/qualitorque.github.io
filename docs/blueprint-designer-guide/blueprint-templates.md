@@ -5,7 +5,7 @@ title: Blueprint Templates
 
 A **blueprint template** is a reusable blueprint foundation you can standardize and reuse across teams. It lets you publish a blueprint skeleton with shared metadata, inputs, outputs, and grains, then adapt it for specific use cases.
 
-:::warning Beta Feature
+:::warning[Beta Feature]
 Blueprint Templates is currently in beta.
 Behavior and schema details may change as the feature evolves.
 :::

@@ -7,7 +7,7 @@ The cloud providers cost management pillars provide tools that cover many aspect
 
 All of these are great tools. However, to get valuable insights, this is simply not enough. The key to really understanding where your budget is spent requires the use of accurate tagging.
 
-:::tip Notes
+:::tip[Notes]
 
 - Tags apply to AWS, Azure and Google Cloud.
 :::
@@ -28,7 +28,7 @@ There are 3 types of tags in Torque - [System tags](#system-tags), [built-in tag
   - *sandbox-name* : the name that was given to the environment
   - *blueprint-name* : the template which the environment was built from
   - *space-name* : the name of the space 
-  - *owner-email* : email of the user who deployed the environment 
+  - *owner-email* : email of the user who deployed it 
 
   Torque will automatically tag all cloud resources with these tags as the name and will also populate the tag value.
 
@@ -57,7 +57,7 @@ All these tags are automatically applied by Torque to every cloud resource creat
 
   **To customize the activity_type tag:**
 
-    1. Open **Administration** and click **Tags**.
+    1. Under **Governance** click **Tags**.
     2. Edit the **activity_type** tag.
 
     > ![Locale Dropdown](/img/edit-activity-type.png)
@@ -76,9 +76,9 @@ Torque defines 4 scopes for custom tags: account, space, blueprint, and sandbox.
 - *account* scope: The tag's value is set once during the tag's creation by the account admin. The tag's value will be identical for all resources in all environments. 
 - *space* scope: The tag's default value is set during the tag's creation, but it can be overridden with separate value on each space by the space admin. All resources created by all environments in the same space will have the same tag value.
 - *blueprint* scope: The tag's default value is set during the tag's creation, but it can be overridden with separate value on each blueprint by the blueprint developer. All resources created by environments using this blueprint will have the same tag value.
-- *sandbox* scope : The tag's default value is set during the tag's creation, but it can be overridden with separate value by the end user when they deploy an environment.
+- *sandbox* scope : The tag's default value is set during the tag's creation, but it can be overridden with a separate value by the end user when they start an environment.
 
-:::tip Notes
+:::tip[Notes]
 
 - Any custom tag will be applied to all resources created in all environments in this Torque account. If its value was not overridden in its defined scope it will be deployed with the default value.
 - Torque supports a maximum of 20 custom tags.
@@ -90,11 +90,11 @@ As the account admin, when you create a custom tag you can limit the allowed val
 
 ### Creating a custom tag
 
-1. Open **Administration** and click **Tags**.
+1. Under **Governance** click **Tags**.
 2. click **+ New Tag** and follow the instructions.
 
 ### Overriding a custom tag's default value
 
-1. Space Scope: Go to the space settings page --> Tags and select the tag value which you wish to override.
-2. Blueprint Scope: Go to the blueprints page, and click on the ... menu for the blueprint you which to override the tag. Click on Manage Tags.
+1. Space Scope: In the space, go to **Governance > Tags** and set the tag value which you wish to override.
+2. Blueprint Scope: In **Automation > Automation Inventory**, open the **Blueprints** tab, open the blueprint whose tag you wish to override, and set the value in its **Tags** tab.
 3. Sandbox Scope: When you launch an environment, you will see in the tags section the Sandbox scope tags and you will be able to override it.

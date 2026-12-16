@@ -227,6 +227,61 @@ grains:
             - echo "$NVAIE_API_KEY"
 ```
 
+#### Target Input Type
+
+The `target` input type allows the environment end-user to select a [Provider](/getting-started/Resources-Inventory/adding-a-provider) from a dropdown list — a single selection that supplies both the agent and the credentials needed to deploy a grain. This removes the need to publish separate `agent` and `credentials` inputs for the same grain.
+
+Only Providers with a **Deploy** capability appear in the dropdown, since a Deploy capability is what allows the provider to host the grain. Use `target-filters.cloud-providers` to narrow the dropdown to one or more provider types. See [Provider Capabilities](/getting-started/Resources-Inventory/provider-capabilities) for details on how Discovery and Deploy capabilities are configured on a Provider.
+
+To use the selected target on a grain, set it under the grain's `target` field instead of `agent`. See [target](#target) below for details, including why only one of `agent` or `target` should be provided on a grain.
+
+**Example:**
+
+```yaml
+spec_version: 2
+description: |
+  Deploy to a vCenter Provider selected by the end-user.
+  The Target input replaces a separate agent + credentials pair with one dropdown.
+
+inputs:
+  Target:
+    type: target
+    description: >
+      vCenter target. Must have a Deploy capability so it appears in the picker and can host the grain.
+    target-filters:
+      cloud-providers: [vcenter]
+
+grains:
+  vm:
+    kind: terraform
+    spec:
+      source:
+        store: infra
+        path: terraform/vcenter/vm
+      target:
+        name: '{{ .inputs.Target }}'
+```
+
+:::tip
+A `target` input can also drive a dynamic `input-source` dropdown that queries the target's own environment (for example, listing vCenter clusters available on the selected Target). Do this by adding an override that passes the target's name to the input source, which then authenticates using that target's Discovery-capability credential and agent instead of a credential/agent stored on the input source itself. This requires the Provider to also have a **Discovery** capability.
+
+```yaml
+inputs:
+  Target:
+    type: target
+    target-filters:
+      cloud-providers: [vcenter]
+
+  Cluster:
+    type: input-source
+    source-name: generic-vcenter-resources
+    depends-on: Target
+    overrides:
+      - target_name: '{{ .inputs.Target }}'
+      - resource_type: cluster
+```
+:::
+
 #### File Input Type
 
 The `file` input type allows users to upload files from the launch form. These files are made available to the blueprint designer using the [`workspace-directories`](#workspace-directories) section and the `env-storage` store. This is useful for scenarios where the environment requires user-provided files (such as configuration, data, or scripts) at launch time.
@@ -420,7 +475,7 @@ grains:
         tag: test-133 
 ```
 
-:::tip note
+:::tip[note]
 * You can specify only one of the parameters (```branch``` or ```commit``` or ```tag```).
 * If "tag" is provided, Torque will track the repo for newer tags. In other words, if a newer tag is found, then an "update" will be detected.
 * If "branch" is provided, Torque will track the head of the branch. In other words, when new commits arrive, an "update" will be detected.
@@ -464,7 +519,7 @@ The agent's configuration must include:
 
 
 Optionally, the agent configuration may include:
-* **storage-size** - Set the size of storage allocated to this grain. The size is in MB. The size must be smaller than the overall storage size which was defined in the [agent settings](torque-agent/advanced-settings.md). If not defined, Torque will use the default size. This is an advanced configuration option, it is recommended to consult with Torque's support team before making a change.
+* **storage-size** - Set the size of storage allocated to this grain. The size is in MB. The size must be smaller than the overall storage size which was defined in the [agent settings](agent/advanced-settings.md). If not defined, Torque will use the default size. This is an advanced configuration option, it is recommended to consult with Torque's support team before making a change.
 * **runner-namespace** - The namespace where the runner pod will be provisioned. If not defined, the runners will be provisioned in the default namespace defined in the agent level. This is an advanced configuration option, it is recommended to consult with Torque's support team before making a change.
 * **service-account** - The service-account name configured within the kubernetes cluster that will be used to execute the grain. A kubernetes 
 service account provides an identity for processes that run in a pod. If not specified, Torque will use the default service account defined for the agent. The service account must be defined in the runner namespace.
@@ -520,6 +575,38 @@ grains:
             - operator: Exists # Tolerate Everything
 ```
 
+### `target`
+
+The `target` field is an alternative to `agent` for grains that support it. Instead of pointing at an agent (and separately supplying credentials via `authentication`), `target` points at a [Provider](/getting-started/Resources-Inventory/adding-a-provider) — a connected cloud account, virtualization platform, or infrastructure controller from the Resources Inventory. The Provider's Deploy capability supplies both the agent and the credentials the grain needs, so a grain configured with `target` normally does **not** need an `authentication` block.
+
+```yaml
+inputs:
+  Target:
+    type: target
+    target-filters:
+      cloud-providers: [vcenter]
+
+grains:
+  vm:
+    kind: terraform
+    spec:
+      source:
+        store: infra
+        path: terraform/vcenter/vm
+      target:
+        name: '{{ .inputs.Target }}'
+```
+
+:::warning
+Provide only one of `agent` or `target` on a grain — not both.
+:::
+
+For details on how to publish `target` as a blueprint input (including filtering the dropdown by provider type), see the [Target Input Type](#target-input-type) section above.
+
+:::info
+`target` is supported on every grain kind except CloudShell. The [CloudFormation grain](/blueprint-designer-guide/blueprints/cloudformation-grain#target) is a partial exception: it still requires an `authentication` block even when `target` is used, though it doesn't require a separately created credential — see that grain's docs for the naming convention that lets `authentication` reference the target's own Deploy credential.
+:::
+
 ### `depends-on`
 The need to deploy one IaC component before the other is common and usually required when 3rd party components, managed services and other teams need to provide the infrastructure. Using dependencies in the blueprint YAML Torque will evaluate and optimize the deployment process to make sure dependencies are respected and components with no dependencies will be deployed in parallel to maximize efficiency and reduce overall uptime.
 
@@ -551,7 +638,7 @@ The ability to use outputs from specific grain usually requires the grain deploy
 
 Use `when` on a grain to control whether that grain runs or is skipped.
 
-:::warning Beta Feature
+:::warning[Beta Feature]
 Grain `when` is currently in beta.
 Behavior and schema details may change as the feature evolves.
 :::
@@ -658,7 +745,7 @@ Note that a direct comparison is case-sensitive and does not tolerate leading or
 
 Use `approvals` on a grain when you need a human gate before that grain executes.
 
-:::warning Beta Feature
+:::warning[Beta Feature]
 Grain `approvals` is currently in beta.
 Behavior and schema details may change as the feature evolves.
 :::
@@ -1422,11 +1509,11 @@ In this example, we have two workspace directories (`file1` and `file2`) that ar
 
 **Setup**
 
-To use Artifactory with Torque, you need to configure an Artifactory credential in the Credentials Store. 
+To use Artifactory with Torque, you need an Artifactory credential in the Torque [Credentials](/admin-guide/credentials) store.
 
-In Torque portal, navigate to the `Account Settings` and to the Credentials page. Click on the `Add Credentials` button and choose `JFrog Artifactory`.
+Artifactory credentials are listed in **Automation > Credentials** with the JFrog provider icon. Open a credential to view or edit its **Credentials Name**, **Description**, and **Spaces**, and its **Provider details**: the Artifactory **Server URL**, the access **Token**, an optional **Helm Registry Sub-URL**, and the **Username**.
 
-Provide a `Name` and a `Description`, select the allowed `Spaces` that can use that Artifactory server, fill in the `Server URL` and the `Token` and hit the `Apply` button.
+{/* REVIEW (2026-10-29): the Add Credential wizard in next and Stack Automation does not currently offer the Artifactory (Cloud Providers) credential type, so there is no UI path to create a new Artifactory credential. Confirm how customers create one (API? support?) and document that here. */}
 
 ![artifactory](/img/artifactory.png)
 
@@ -1455,7 +1542,9 @@ Once the Artifactory credential is configured, you can reference it in your blue
 
 The customization section allows you to control the user interface and presentation aspects of your blueprint, including the visual layout of grains and the behavior of the launch form. This section provides two main customization capabilities: grains-map visualization and launch-form input control.
 
-:::note Preview Feature
+For environment dashboard card layouts under `customization.layout`, see [Dynamic Cards (Environment Layout)](/blueprint-designer-guide/dynamic-cards-environment-layout).
+
+:::note[Preview Feature]
 This feature is currently in preview. To get access to customization capabilities, please contact Torque support.
 :::
 

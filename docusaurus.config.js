@@ -10,15 +10,25 @@ const config = {
   url: 'https://docs.qtorque.io/',
   baseUrl: '/',
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
   favicon: 'img/favicon.ico',
   organizationName: 'QualiTorque', // Usually your GitHub org/user name.
   projectName: 'torque-docs', // Usually your repo name.
   deploymentBranch: 'gh-pages',
   trailingSlash: false,
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
+  stylesheets: [
+    {
+      href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
+      type: 'text/css',
+    },
+  ],
   future: {
     v4: true,
-    experimental_faster: true,
+    faster: true,
   },
   // scripts: [
   //   // One Trust Cookie policy
@@ -37,7 +47,31 @@ const config = {
   //   }
   // ],
   plugins: [
-    require.resolve("docusaurus-plugin-sass")
+    require.resolve("docusaurus-plugin-sass"),
+    'docusaurus-plugin-image-zoom',
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        // Old URLs kept alive after the folder and page renames (product Help links use them).
+        redirects: [
+          { from: '/torque-agent/Torque-Agent-Intro', to: '/agent/Agent-Intro' },
+          { from: '/torque-agent/Install-and-connect-self-hosted-agent', to: '/agent/Install-and-connect-self-hosted-agent' },
+          { from: '/torque-agent/advanced-settings', to: '/agent/advanced-settings' },
+          { from: '/torque-agent/agent-requirements', to: '/agent/agent-requirements' },
+          { from: '/torque-agent/service-accounts-for-aws', to: '/agent/service-accounts-for-aws' },
+          { from: '/torque-agent/service-accounts-for-azure', to: '/agent/service-accounts-for-azure' },
+          { from: '/torque-agent/service-accounts-for-gcp', to: '/agent/service-accounts-for-gcp' },
+          { from: '/torque-agent/torque-agent-on-azure-vmss', to: '/agent/agent-on-azure-vmss' },
+          { from: '/torque-agent/torque-agent-on-suse-rke2', to: '/agent/agent-on-suse-rke2' },
+          { from: '/torque-agent/torque-docker-agent', to: '/agent/docker-agent' },
+          { from: '/torque-agent/torque-outbound-ports', to: '/agent/outbound-ports' },
+          { from: '/rest-api/torque_api_tokens', to: '/rest-api/api-tokens' },
+          { from: '/overview/torque-terminology', to: '/overview/terminology' },
+          { from: '/eco-system/dev-tools/torque-cli', to: '/eco-system/dev-tools/cli' },
+          { from: '/blueprint-designer-guide/torque-assets-markers', to: '/blueprint-designer-guide/assets-markers' },
+        ],
+      },
+    ],
   ],
   presets: [
     [
@@ -89,6 +123,18 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      colorMode: {
+        defaultMode: 'dark',
+        respectPrefersColorScheme: false,
+      },
+      zoom: {
+        // Click a screenshot to view it larger (docusaurus-plugin-image-zoom). Images in tables, such as the green dots on the roles page, are left out.
+        selector: '.markdown img:not(table img)',
+        background: {
+          light: 'rgb(255, 255, 255)',
+          dark: 'rgb(30, 30, 30)',
+        },
+      },
       navbar: {
         title: '',
         hideOnScroll: true,
@@ -99,13 +145,15 @@ const config = {
         },
         items: [
           {
+            label: 'Announcements',
             href: 'https://github.com/QualiTorque/torque-docs/discussions/categories/announcements',
-            className: 'header-announcments-link',
+            className: 'header-link',
             position: 'right',
           },
           {
+            label: 'GitHub',
             href: 'https://github.com/QualiTorque/torque-docs',
-            className: 'header-github-link',
+            className: 'header-link',
             position: 'right',
           },
         ],

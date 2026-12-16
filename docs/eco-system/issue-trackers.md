@@ -15,6 +15,6 @@ The events are displayed in the __Comments__ section of the issues and look some
 
 In the above example, __DEV & Test Environment__ is the name of the environment and __started__ is the environment's state.
 
-:::tip __Note__
+:::tip[__Note__]
 The environment name must start with the name of the Jira issue followed by a space. For example: "PJC-7 my environment" where PJC is the project key and 7 is the issue number.
 :::

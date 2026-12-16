@@ -1,13 +1,13 @@
 ---
 sidebar_position: 1
-title: Torque Workflows
+title: What are Workflows
 ---
 
 Torque Workflows are a powerful way to automate and orchestrate complex processes within your infrastructure. They allow you to define a series of actions and steps that are executed in a specific order, providing automation capabilities for various operational tasks. Workflows can be triggered by events, scheduled to run at specific times, or executed manually.
 
 ## Workflow Discovery
 
-Workflow discovery is done in the same way as Blueprints. The YAML files need to be under the `blueprints/` directory in the repository, unless you specify a different directory with a [file marker](/blueprint-designer-guide/torque-assets-markers). Torque will automatically scan for workflow files and make them available based on their scope and configuration.
+Workflow discovery is done in the same way as Blueprints. The YAML files need to be under the `blueprints/` directory in the repository, unless you specify a different directory with a [file marker](/blueprint-designer-guide/assets-markers). Torque will automatically scan for workflow files and make them available based on their scope and configuration.
 
 The Workflow YAML standard is similar to the Blueprint standard. The only addition to the Workflow specification is the `workflow` block, which defines the workflow-specific configuration.
 
@@ -82,9 +82,9 @@ By specifying the appropriate scope for your workflows, you can ensure that they
 
 ### `labels-selector`
 
-The `labels-selector` field can be used to "attach" workflows to `Blueprints` or running `Environments` that have matching labels.
+The `labels-selector` field can be used to "attach" workflows to `Blueprints` or active `Environments` that have matching labels.
 
-In case `labels-selector` field is not defined, the workflow will be available to all of the `Blueprints` and running `Environments`.
+In case `labels-selector` field is not defined, the workflow will be available to all of the `Blueprints` and active `Environments`.
 
 The `labels-selector` supports two types of conditions:
 1. **`and` condition**: Use the `and` operator between labels to specify that all labels must match.
@@ -163,7 +163,7 @@ The `timeout` field allows you to specify the maximum duration (in minutes) that
 The timeout value can be specified as either a string or an integer, and supports Liquid templating for dynamic values (for example, from inputs or parameters).
 
 :::info
-The minimum timeout value is 5 minutes. This ensures that the workflow environment has sufficient time to initialize and start deployment properly.
+The minimum timeout value is 5 minutes. This ensures that the workflow environment has sufficient time to initialize and start properly.
 :::
 
 **Example - static timeout:**
@@ -212,7 +212,7 @@ For `env` scoped workflows, environment introspection can be accessed like so:
 If more than 1 resource type like this exists in this environment, then we take the first one.
 :::
 
-For `env_resource` scoped workflow, the env introspection can be access like so:
+For `env_resource` scoped workflow, the env `introspection` can be accessed like so:
 * `{{ bindings.attributes.<the attribute>}}`
 
 
@@ -616,7 +616,7 @@ grains:
 
 Workflows support `env_references` similar to blueprints, allowing workflows to reference and consume published environments. For more information about environment publishing and references, see [Environment Publishing](/environment-services/environment-publishing).
 
-:::info Supported scenarios
+:::info[Supported scenarios]
 - **Manual workflows**: Workflows with `env_references` can be launched manually, and users can specify the environment reference values during execution
 - **Automatic workflows on launch**: Environments with automatic workflows (cron/event triggers) that have `env_references` defined can be launched successfully with the reference values specified at environment launch time
 - **Post-launch automatic workflows**: Automatic workflows with `env_references` that are attached to an active environment after its launch (e.g., when enabled in a space) will not be able to run because there is no mechanism to specify `env_references` values after the environment is already active

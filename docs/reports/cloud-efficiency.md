@@ -5,12 +5,12 @@ title: Cloud Efficiency Reports
 
 ## The Cost Report
 
-The cost report provides detailed insights into how each business application contributes to the overall cloud bill, covering all cloud accounts and clusters. It also shows how these costs are distributed among the various teams and divisions within the organization.
+The cost report, on the **Cost** tab of **Reports**, provides detailed insights into how each business application contributes to the overall cloud bill, covering all cloud accounts and clusters. It also shows how these costs are distributed among the various teams and divisions within the organization.
 
 Within this report, users can get a comprehensive understanding of:
 - Current and historical cloud spend
 - [Realized savings (achieved by Torque)](/reports/cloud-efficiency#the-realized-savings-report)
-- [Potential savings](#the-potential-savings-report) and and strategies to achieve them
+- [Potential savings](#the-opportunity-savings-report) and strategies to achieve them
 
 This report empowers users to answer key questions such as:
 
@@ -30,7 +30,7 @@ We can now [cross-filter](/reports/using-reports#cross-filtering) by this space 
 
 ## The Realized Savings Report
 
-The Realized Savings Report provides a comprehensive overview of the cost savings achieved through the use of Torque. By employing Torque's Workflows after the deployment of environments, users can efficiently (manually or automatically) start and stop cloud resources within an environment when they are not in use. When resources are stopped, users avoid incurring costs, resulting in tangible savings on cloud expenses.
+The Realized Savings Report, on the **Realized Savings** tab of **Reports**, provides a comprehensive overview of the cost savings achieved through the use of Torque. By employing Torque's Workflows after the deployment of environments, users can efficiently (manually or automatically) start and stop cloud resources within an environment when they are not in use. When resources are stopped, users avoid incurring costs, resulting in tangible savings on cloud expenses.
 
 Torque actively monitors the status of resources in each environment, distinguishing between running and stopped states. The occurrences where resources are stopped, facilitated by Torque actions, contribute to the realized savings. The report offers a macroscopic view of overall savings, allowing users to comprehend the impact of their actions and workflows.
 
@@ -66,7 +66,9 @@ To make the calculation more realistic, Torque then reduces 20% of the cost:
 
 Hence the savings for this resource is 3.20$ for the analyzed period of time. 
 
-## The Potential Savings Report
+## The Opportunity Savings Report
+
+The **Opportunity Savings** tab of **Reports** shows the **Cloud Cost**, the **Potential Savings**, the **Idle resources over time** chart, and the **Resources waste** chart.
 
 Detecting inactivity of cloud resources is a crucial aspect of optimizing cost and resource utilization within cloud environments. Torque leverages advanced machine learning techniques as part of its monitoring mechanisms to accurately identify periods when cloud resources remain inactive or underutilized.
 
@@ -96,7 +98,7 @@ In the provided example, several areas for improvement are observable. A few exa
    
 To optimize these scenarios:
 
-1. Assess whether VM1 is necessary in every environment. If it's only required in certain environments with the same blueprint, consider creating a blueprint without this resource. Launch environments not needing VM1 from the new blueprint, eliminating the cost of VM1 in those instances.
+1. Assess whether VM1 is necessary in every environment. If it's only required in certain environments with the same blueprint, consider creating a blueprint without this resource. Launch the environment with VM1 removed from the new blueprint, eliminating the cost of VM1 in those instances.
 2. Initialize VM2 to be turned off, manually activating it only when necessary, and promptly turning it off afterward.
 3. Investigate the idle time of VM3. Does it align with off-hours or weekends? Configure a workflow to automatically power off VM3 during non-operational periods.
 

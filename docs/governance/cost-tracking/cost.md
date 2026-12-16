@@ -23,6 +23,6 @@ With the cost dashboard, you can understand your business activities cost:
 * [Kubernetes](/governance/cost-tracking/configuring-cost-k8s)
 
 
-:::note __Note__
+:::note[__Note__]
 Torque calls your cloud provider's API to query the cost. This operation might incur additional charges from your cloud provider.
 :::

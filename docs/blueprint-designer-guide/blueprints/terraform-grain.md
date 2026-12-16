@@ -5,7 +5,7 @@ title: The Terraform Grain
 
 The Terraform grain is Torque's native support for HashiCorp Terraform modules. Torque allows designers to use Terraform-specific features to easily orchestrate self-developer and community Terraform modules in a standard way and share them with others as building blocks.
 
-Note that to deploy Terraform modules, you will need to authenticate Terraform on the Kubernetes cluster. For details, see [Terraform EKS Authentication](/torque-agent/service-accounts-for-aws), [Terraform AKS Authentication](/torque-agent/service-accounts-for-azure), or [Terraform GKE Authentication](/torque-agent/service-accounts-for-gcp).
+Note that to deploy Terraform modules, you will need to authenticate Terraform on the Kubernetes cluster. For details, see [Terraform EKS Authentication](/agent/service-accounts-for-aws), [Terraform AKS Authentication](/agent/service-accounts-for-azure), or [Terraform GKE Authentication](/agent/service-accounts-for-gcp).
 
 ## Tools and Technologies
 
@@ -175,7 +175,25 @@ grains:
 When `use-storage: false` is specified, ensure you have a remote backend configured to store the Terraform state, as local state will not be persisted between runs.
 :::
 
+### `target`
+
+As an alternative to `agent`, you can set `target` to a Provider from the Resources Inventory, which supplies both the agent and credentials in one selection, removing the need for a separate `authentication` block. Provide only one of `agent` or `target`. Please see [the grain target](/blueprint-designer-guide/blueprints/blueprints-yaml-structure#target) for more details.
+
+```yaml
+grains:
+  rds:
+    kind: terraform
+    spec:
+      source: ..
+      target:
+        name: '{{ .inputs.Target }}'
+```
+
 ### `authentication`
+
+:::tip
+Not needed when the grain uses `target` instead of `agent` — the target's Deploy credential is used automatically.
+:::
 
 To authenticate with AWS and deploy the terraform module, Torque will try to use the default service account configured for the selected agent. You can also supply different credentials in the grain's `authentication` section. This is done by referencing a [credential](/admin-guide/credentials) that contains these authentication details. There are two ways to specify the credential, literally by name or using an input:
 
@@ -683,7 +701,7 @@ In this example, terraform is using a backend of type [remote](https://developer
 You can mount the Terraform Runner, a Kubernetes secret containing the certificate file(s) to a directory in the container, and the certificate(s) will be available for use **without** running any additional commands (like "sudo update-ca-certificates")
 
 :::tip
-*Learn how to mount secrets to a runner - [Agent Advanced Settings](/torque-agent/advanced-settings#secret-mount) *
+*Learn how to mount secrets to a runner - [Agent Advanced Settings](/agent/advanced-settings#secret-mount) *
 :::
 
 **Environment variables usage example:**
