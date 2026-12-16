@@ -3,15 +3,13 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches:
-      - torque-next
+      - master
   workflow_dispatch:
 
 jobs:
   deploy:
     name: Deploy to GitHub Pages
-    # torque-next is served from the qualitorque-next.github.io fork (docs-next.qtorque.io).
-    # Deploying it from this repo would replace the production site (docs.qtorque.io).
-    if: github.repository == 'QualiTorque/qualitorque-next.github.io'
+    if: github.repository == 'QualiTorque/qualitorque.github.io'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
