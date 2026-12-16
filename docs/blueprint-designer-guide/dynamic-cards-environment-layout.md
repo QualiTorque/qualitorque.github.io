@@ -278,7 +278,7 @@ the secret itself and is also left readable.
 
 ### 6) Iframe Card (`iframe-card`)
 
-:::warning Beta
+:::warning[Beta]
 The `iframe-card` capability is currently in beta and may change in behavior or schema.
 :::
 

@@ -24,7 +24,7 @@ Both help you cut cloud spend, reduce the attack surface of idle resources, and 
 
 The actions offered depend on the resource type. They include **Power on**, **Power off**, **Restart**, **Health Check**, and **Connect**. **Connect** opens a remote session to the resource; see [Remote Access](/environment-services/remote-access).
 
-<!-- REVIEW (2026-11-12): verified live on 03-Live (Azure VM card: Power off and Restart icons on hover; resource details drawer has only Attributes and Tags; the grain menu on the Orchestration tab has only I/O and Source). No action was run, so whether a confirmation appears and exactly where progress shows (In progress on the card, Logs, Activity) come from the frontend bundle. Confirm with Yaniv. -->
+{/* REVIEW (2026-11-12): verified live on 03-Live (Azure VM card: Power off and Restart icons on hover; resource details drawer has only Attributes and Tags; the grain menu on the Orchestration tab has only I/O and Source). No action was run, so whether a confirmation appears and exactly where progress shows (In progress on the card, Logs, Activity) come from the frontend bundle. Confirm with Yaniv. */}
 
 ## Running workflows on an environment
 

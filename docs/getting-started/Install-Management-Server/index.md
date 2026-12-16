@@ -19,7 +19,7 @@ In this guide we will cover:
 - Installing the agent and verifying that it is connected
 - (Optional) Associating the agent with a space and launching blueprints from a repository
 
-:::info What is an agent?
+:::info[What is an agent?]
 The agent is a lightweight orchestration component deployed in your own environment. Once connected, it appears in **Resources → Agents**, where you can monitor its **health** (Connected / Disconnected), **type**, **version**, and **IP**. Torque supports several agent types, including virtual machine images (**OVA**), managed Kubernetes (for example **EKS**), **Docker**, and self-managed Kubernetes.
 :::
 

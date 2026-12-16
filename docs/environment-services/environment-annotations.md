@@ -3,7 +3,7 @@ sidebar_position: 15
 title: Environment Annotations
 ---
 
-:::tip __Important__
+:::tip[__Important__]
 Please note that the "Environment Annotations" feature will be deprecated as of end of 2024 and will no longer be supported or available.
 
 We recommend transitioning to our new "**Environment Labels**" solution, which offers enhanced capabilities and improved integration. 
@@ -72,7 +72,7 @@ set_annotations = [{"key": "power", "value": "on"}] {
   count(resources_with_power_state_running) > 0 // If there is at least 1, we return "Power:On".
 }
 ```
-:::tip __Note__
+:::tip[__Note__]
 Currently the only supported annotations are "power:on", "power:off" and "power:torque.remove". We will add more annotations and open it for custom annotations soon.
 "torque.remove" is a general annotation value which may be used with any key. It signals to Torque to remove the annotation completely from the environment. A good example of when to use it is when the environment is ended.
 :::

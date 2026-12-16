@@ -8,7 +8,7 @@ Torque supports 4 version control systems: GitHub, GitLab, BitBucket, and Azure 
 
 Once a repository is connected, Torque will automatically discover the assets in it (Terraform modules, Helm charts, Kubernetes manifests, CloudFormation templates, and batch scripts. See the full list [here](/overview/supported-platforms).) and will ask you to select the assets to be used for the blueprints. After you select the relevant assets, Torque will automatically generate initial blueprints from your assets.
 
-:::tip __Note__:
+:::tip[__Note__:]
 
 Enabling Self-Service or Building Block on an IaC asset wraps it in a blueprint behind the scenes — you won't see or edit that blueprint's raw YAML directly, but you can customize its display name, icon, and labels. See [Blueprint Design](/blueprint-designer-guide/blueprint-quickstart-guide) for the full picture, including how to build multi-grain blueprints yourself.
 

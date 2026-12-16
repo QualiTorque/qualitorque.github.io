@@ -42,7 +42,7 @@ Field names in the table are taken from the **Add Credential** wizard. The exact
 
 Click a credential in the table to open the **Edit Credentials** drawer. You can change the **Description**, the **Spaces** the credential is shared with, and the **Provider details**, then click **Apply**. The **Credentials Name** cannot be changed.
 
-:::tip __Important__
+:::tip[__Important__]
 Modifying or deleting a credential may cause the repositories, blueprints, and integrations that use it to fail.
 :::
 

@@ -6,7 +6,7 @@ title: Terraform AKS/Azure Authentication
 
 If you're using an AKS cluster for your agent, and you want to run Terraform that deploys resources on Azure, you can use a Azure Workload Identity (valid for AKS clusters version 1.22+) that allows the cluster to securely authenticate with Azure using K8s service account and an Open ID connect (OIDC) token.
 
-:::tip __IMPORTANT__
+:::tip[__IMPORTANT__]
 Torque does not support running the Torque Agent on an AKS cluster using [Burst Type VMs](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes-b-series-burstable) as cluster worker nodes.  Please use a different VM type.
 :::
 
@@ -180,7 +180,7 @@ There are 2 ways to accomplish this:
           ARM_TENANT_ID: <Tenant_ID>
           ARM_CLIENT_ID: <Client_ID>
           ```
-<!--
+{/*
 ### __Video: Connecting a new agent and using it in a blueprint__
 
 :::note
@@ -190,4 +190,4 @@ This video was recorded against the previous "Connect a Cloud" wizard and needs 
 <video controls width="75%">
   <source src="/img/connect azure agent.mp4"/>
 </video>
--->
+*/}

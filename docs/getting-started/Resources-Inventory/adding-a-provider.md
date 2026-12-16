@@ -35,7 +35,7 @@ Configure the capabilities the chosen provider type supports. With **Multiple Cr
 
 Click **Done** to add the provider; the button stays disabled until the required fields are filled. With **Multiple Credentials Set**, a capability step can offer **Skip for now** (or **Skip and Done** on the last step) so that you add that capability later from the provider's details panel. Click **Back** to return to step 1, or **Cancel** to leave the wizard without saving.
 
-<!-- REVIEW (2026-11-12): the AWS step (single credential set) is verified from the add-provider-step2.png capture: Permissions Role ARN / Basic, Account Number, Role ARN, External ID, View ARN, Agent, and Cancel / Back / Done. The Kubernetes, OpenShift, and RKE2 fields and the Skip for now / Skip and Done buttons are still taken from the frontend bundle. -->
+{/* REVIEW (2026-11-12): the AWS step (single credential set) is verified from the add-provider-step2.png capture: Permissions Role ARN / Basic, Account Number, Role ARN, External ID, View ARN, Agent, and Cancel / Back / Done. The Kubernetes, OpenShift, and RKE2 fields and the Skip for now / Skip and Done buttons are still taken from the frontend bundle. */}
 
 ![Add Provider — Step 2 All Capabilities (Discovery and Deploy configuration)](/img/add-provider-step2.png)
 

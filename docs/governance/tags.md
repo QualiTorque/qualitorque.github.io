@@ -7,7 +7,7 @@ The cloud providers cost management pillars provide tools that cover many aspect
 
 All of these are great tools. However, to get valuable insights, this is simply not enough. The key to really understanding where your budget is spent requires the use of accurate tagging.
 
-:::tip Notes
+:::tip[Notes]
 
 - Tags apply to AWS, Azure and Google Cloud.
 :::
@@ -78,7 +78,7 @@ Torque defines 4 scopes for custom tags: account, space, blueprint, and sandbox.
 - *blueprint* scope: The tag's default value is set during the tag's creation, but it can be overridden with separate value on each blueprint by the blueprint developer. All resources created by environments using this blueprint will have the same tag value.
 - *sandbox* scope : The tag's default value is set during the tag's creation, but it can be overridden with a separate value by the end user when they start an environment.
 
-:::tip Notes
+:::tip[Notes]
 
 - Any custom tag will be applied to all resources created in all environments in this Torque account. If its value was not overridden in its defined scope it will be deployed with the default value.
 - Torque supports a maximum of 20 custom tags.

@@ -16,7 +16,7 @@ For programmatic access to Torque, such as the REST API, CI/CD and ITSM integrat
 5. Choose the **Expiration**: **30 days**, **60 days**, **90 days**, or **Never expires**.
 6. Click **Generate**, then copy the key and store it somewhere safe.
 
-:::warning Important
+:::warning[Important]
 The key is shown **only once**. After you close the dialog you cannot retrieve it again; if you lose it, generate a new key. Treat the key like a password: it grants the same access as the user or service account it belongs to. Do not commit it to source control or share it in plain text. If a key is exposed, revoke it immediately and generate a new one.
 :::
 

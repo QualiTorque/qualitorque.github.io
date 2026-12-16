@@ -43,7 +43,7 @@ Torque supports 3 types of triggers, which are defined by the package being used
 -	Environment lifecycle policies (triggered on launch after completing the launch dialog, or extend). To define an environment lifecycle policy, the ".rego" file must use the package name __torque.environment__
 -	Terraform evaluation policies (triggered on terraform plan for terraform grains). To define a terraform plan evaluation policy, the ".rego" file must use the package name __torque.terraform_plan__
 
-:::tip Note
+:::tip[Note]
 Policies are applied on the space or account level, as explained in [How to set up a policy](#how-to-set-up-a-policy).
 :::
 
@@ -257,7 +257,7 @@ Torque supports all rego built-in functions, except the following list:
 
 For more details on how to develop policies, see [OPA documentation](https://www.openpolicyagent.org/docs/latest/) and [OPA playground](https://play.openpolicyagent.org/).
 
-:::tip Notes
+:::tip[Notes]
 * For example, custom policies, see [Quali Torque built-in OPA policy templates](https://github.com/QualiTorque/opa).
 * Note that Torque points to a specific commit. Therefore, to introduce a new version of a custom policy, develop, test and pass the policy through your regular git flow. Once you are done, update the commit version in Torque by clicking "Update Rego".
 :::
@@ -268,7 +268,7 @@ Torque allows you to configure your policy with conditions that will trigger man
 
 For example, you could have an approval policy that sets the max_duration for environments at 3 hours, so attempting to launch an environment with a duration that is longer than 3 hours will require approval.
 
-:::tip Notes
+:::tip[Notes]
 Approvers are defined in the __[Approval Channels](/governance/approval-channels)__ administration page.
 :::
 
@@ -324,7 +324,7 @@ Clicking on the policy there is an option to update the rego:
 If there is no change in the data object format, the update is completed and applied across the account. However, if there is a change in the data object, we cannot complete the update until the user will complete the change of the data object, otherwise the policy will start failing and will cause a disruption for the account users. Therefore, when Torque detects a change in the format of the data object, it will load the new data object structure and wait for the user to modify it.
 Once done, the user needs to invoke the "update-rego" again and at this point it will complete successfully as the rego code and the data format match.
 
-<!--
+{/*
 ## Video: Torque policies (end-to-end tutorial)
 
 :::note
@@ -334,4 +334,4 @@ This video was recorded against the previous UI and needs to be re-recorded agai
 <video controls width="75%">
   <source src="/img/policies-full.mp4"/>
 </video>
--->
+*/}

@@ -20,9 +20,9 @@ Two metric cards summarize consumption for the provider's resources:
 Some metric panels may be marked **Coming Soon** while the capability is being rolled out.
 :::
 
-<!-- ![Provider drill-down — Usage vs. Capacity and Usage vs. Quota metric cards](./images/resource-metrics.png) -->
+{/* ![Provider drill-down — Usage vs. Capacity and Usage vs. Quota metric cards](./images/resource-metrics.png) */}
 
-<!-- REVIEW (2026-11-06): the Usage vs. Capacity / Usage vs. Quota cards did not appear on the drill-down of the Sample-Azure provider. Confirm with Yaniv which provider types show them. -->
+{/* REVIEW (2026-11-06): the Usage vs. Capacity / Usage vs. Quota cards did not appear on the drill-down of the Sample-Azure provider. Confirm with Yaniv which provider types show them. */}
 
 ## Resource list
 

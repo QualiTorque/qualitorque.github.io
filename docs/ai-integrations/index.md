@@ -60,7 +60,7 @@ AI tool  ──(MCP over HTTP, Bearer <API key>)──▶  Torque MCP Server  �
 
 The key is kept in this browser only. On another device, or after you click **Clear**, paste it again.
 
-:::warning Important
+:::warning[Important]
 Treat the key like a password. It grants the same access you have in Torque. Do not commit it to source control or share it in plain text. If a key is exposed, revoke it on the API Keys page and generate a new one.
 :::
 

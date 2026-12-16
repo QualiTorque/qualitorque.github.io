@@ -16,7 +16,7 @@ The following tools and technologies are installed out of the box on our agents 
 
 ## Namespace considerations
 
-:::warning Important
+:::warning[Important]
 * The target namespace must exist in the cluster prior to deployment
 * The namespace must not be equal to the namespaces used by Torque for agent deployments
 * Ensure the service account has sufficient permissions to create/read/delete everything in the manifest, including secrets and volumes

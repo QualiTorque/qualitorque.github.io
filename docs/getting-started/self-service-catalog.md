@@ -51,7 +51,7 @@ Each card shows the item's icon, display name, labels, and description. Hover ov
 
 **Clone** is not available for workflows, blueprint families, and sample blueprints.
 
-<!-- REVIEW (2026-11-06): the Clone behavior (copy stored in Torque, opened in the blueprint designer, "Choose a space" when the user has several spaces) and the "Choose a blueprint to launch" dialog with its Cheapest / Fastest / Most popular tags are taken from the frontend bundle; neither was clicked live (Clone and Launch create things). Confirm with Yaniv. -->
+{/* REVIEW (2026-11-06): the Clone behavior (copy stored in Torque, opened in the blueprint designer, "Choose a space" when the user has several spaces) and the "Choose a blueprint to launch" dialog with its Cheapest / Fastest / Most popular tags are taken from the frontend bundle; neither was clicked live (Clone and Launch create things). Confirm with Yaniv. */}
 
 ![A blueprint card on hover with the star, Clone, and Launch](/img/catalog-cards.png)
 

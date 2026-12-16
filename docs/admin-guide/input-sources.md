@@ -112,7 +112,7 @@ Below is an example diagram illustrating the architecture for using an HTTP Serv
 
 Torque role: Account admin
 
-:::tip __Important__
+:::tip[__Important__]
 Modifying or deleting an Input Source may cause blueprints that use the Input Source to fail.
 :::
 
@@ -190,7 +190,7 @@ In the **Setup** step of the wizard (or the **Setup** tab when editing an existi
 
 6. **Preview and finish:** Click **Preview Results** in the **Live Results** panel to verify that your setup retrieves the correct values, then click **Done** (or **Save** when editing).
 
-:::tip Allow Overrides
+:::tip[Allow Overrides]
 Most Setup fields (for example **bucket_name**, **object_key**, **Path**, **Query**, **json_path**, **display_json_path**, and **regex_filter**) have an **Allow Overrides** checkbox. Check it so that blueprints using this source may override that value; the overridable fields are listed in the **Overrides** column of the Input Sources table. See [Using an Input Source in Blueprints](#using-an-input-source-in-blueprints).
 :::
 

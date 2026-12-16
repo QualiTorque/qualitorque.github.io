@@ -1,0 +1,14 @@
+minimumReleaseAge: 10080
+
+blockExoticSubdeps: true
+
+strictDepBuilds: true
+allowBuilds:
+  '@swc/core': true
+  core-js: true
+  '@parcel/watcher': false
+
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  - 'detect-port@1.6.1'
+  - 'semver@6.3.1'

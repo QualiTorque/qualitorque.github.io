@@ -475,7 +475,7 @@ grains:
         tag: test-133 
 ```
 
-:::tip note
+:::tip[note]
 * You can specify only one of the parameters (```branch``` or ```commit``` or ```tag```).
 * If "tag" is provided, Torque will track the repo for newer tags. In other words, if a newer tag is found, then an "update" will be detected.
 * If "branch" is provided, Torque will track the head of the branch. In other words, when new commits arrive, an "update" will be detected.
@@ -638,7 +638,7 @@ The ability to use outputs from specific grain usually requires the grain deploy
 
 Use `when` on a grain to control whether that grain runs or is skipped.
 
-:::warning Beta Feature
+:::warning[Beta Feature]
 Grain `when` is currently in beta.
 Behavior and schema details may change as the feature evolves.
 :::
@@ -745,7 +745,7 @@ Note that a direct comparison is case-sensitive and does not tolerate leading or
 
 Use `approvals` on a grain when you need a human gate before that grain executes.
 
-:::warning Beta Feature
+:::warning[Beta Feature]
 Grain `approvals` is currently in beta.
 Behavior and schema details may change as the feature evolves.
 :::
@@ -1513,7 +1513,7 @@ To use Artifactory with Torque, you need an Artifactory credential in the Torque
 
 Artifactory credentials are listed in **Automation > Credentials** with the JFrog provider icon. Open a credential to view or edit its **Credentials Name**, **Description**, and **Spaces**, and its **Provider details**: the Artifactory **Server URL**, the access **Token**, an optional **Helm Registry Sub-URL**, and the **Username**.
 
-<!-- REVIEW (2026-10-29): the Add Credential wizard in next and Stack Automation does not currently offer the Artifactory (Cloud Providers) credential type, so there is no UI path to create a new Artifactory credential. Confirm with Yaniv how customers create one (API? support?) and document that here. -->
+{/* REVIEW (2026-10-29): the Add Credential wizard in next and Stack Automation does not currently offer the Artifactory (Cloud Providers) credential type, so there is no UI path to create a new Artifactory credential. Confirm with Yaniv how customers create one (API? support?) and document that here. */}
 
 ![artifactory](/img/artifactory.png)
 
@@ -1544,7 +1544,7 @@ The customization section allows you to control the user interface and presentat
 
 For environment dashboard card layouts under `customization.layout`, see [Dynamic Cards (Environment Layout)](/blueprint-designer-guide/dynamic-cards-environment-layout).
 
-:::note Preview Feature
+:::note[Preview Feature]
 This feature is currently in preview. To get access to customization capabilities, please contact Torque support.
 :::
 

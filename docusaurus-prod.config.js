@@ -10,12 +10,16 @@ const config = {
   url: 'https://docs-next.qtorque.io/',
   baseUrl: '/',
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
   favicon: 'img/favicon.ico',
   organizationName: 'QualiTorque', // Usually your GitHub org/user name.
   projectName: 'torque-docs', // Usually your repo name.
   deploymentBranch: 'gh-pages',
   trailingSlash: false,
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
   stylesheets: [
     {
       href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
@@ -24,7 +28,7 @@ const config = {
   ],
   future: {
     v4: true,
-    experimental_faster: true,
+    faster: true,
   },
   scripts: [
     // One Trust Cookie policy

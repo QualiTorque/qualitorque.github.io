@@ -11,7 +11,7 @@ The Torque parameter store is a repository of key-value pairs, which can be used
 
 Torque role: Account admin
 
-:::tip __Important__
+:::tip[__Important__]
 Modifying or deleting a parameter may cause blueprints that use the parameter to fail.
 :::
 
