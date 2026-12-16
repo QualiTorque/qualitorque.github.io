@@ -1513,7 +1513,7 @@ To use Artifactory with Torque, you need an Artifactory credential in the Torque
 
 Artifactory credentials are listed in **Automation > Credentials** with the JFrog provider icon. Open a credential to view or edit its **Credentials Name**, **Description**, and **Spaces**, and its **Provider details**: the Artifactory **Server URL**, the access **Token**, an optional **Helm Registry Sub-URL**, and the **Username**.
 
-{/* REVIEW (2026-10-29): the Add Credential wizard in next and Stack Automation does not currently offer the Artifactory (Cloud Providers) credential type, so there is no UI path to create a new Artifactory credential. Confirm with Yaniv how customers create one (API? support?) and document that here. */}
+{/* REVIEW (2026-10-29): the Add Credential wizard in next and Stack Automation does not currently offer the Artifactory (Cloud Providers) credential type, so there is no UI path to create a new Artifactory credential. Confirm how customers create one (API? support?) and document that here. */}
 
 ![artifactory](/img/artifactory.png)
 

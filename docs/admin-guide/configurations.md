@@ -92,8 +92,6 @@ To switch engines later, open the ⋮ menu of a connection and select **Set as a
 
 ![Admin > Configurations > Copilot Settings with the Torque Copilot (DocsBot) toggle, Cloud Copilot, and the AI Provider list](/img/copilot-settings.png)
 
-{/* REVIEW (2026-11-16): verified live in Admin > Configurations > Copilot Settings and the Connect AI dialog (closed with Cancel); the connection fields, Key value, Agent, models, and Set as active come from the frontend bundle. The classic page offered Torque's OpenAI, Azure OpenAI (GPT-4o deployment names), and OpenAI; the UI now has Torque AI or a generic model connection. Open questions for Yaniv: what the Torque Copilot (DocsBot) toggle controls now that the top-bar Copilot is the Torque AI assistant, and whether the classic Cloud Copilot panel in the blueprint designer still exists. The classic images docsbot.png, cloud_copilot_panel.png, and ai_insights.png were removed from this section. */}
-
 ---
 
 ### 5. SSO Login

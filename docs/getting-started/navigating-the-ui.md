@@ -22,7 +22,7 @@ Torque has two navigation areas: the **top bar**, with the space selector and ac
 
 Whether you see **Copilot**, **AI Integrations**, and the **Contact Us** section of the Support drawer depends on the permissions of your role. If a team member can't see them, review their role in **Admin > User Management**. See [Roles and Permissions](/governance/roles-and-permissions).
 
-{/* REVIEW (2026-11-06): the frontend shows Copilot, AI Integrations, and Contact Us to account admins and to roles with the matching view permissions (viewCopilot, viewAiIntegrations, viewContactUs); AI Integrations also requires the ztp_ai_integrations feature flag. Confirm with Yaniv whether these permissions can be set on custom roles, and name them here if so. */}
+{/* REVIEW (2026-11-06): the frontend shows Copilot, AI Integrations, and Contact Us to account admins and to roles with the matching view permissions (viewCopilot, viewAiIntegrations, viewContactUs); AI Integrations also requires a feature flag. Confirm whether these permissions can be set on custom roles, and name them here if so. */}
 
 ## Sidebar
 
@@ -83,4 +83,4 @@ If you used the previous Torque interface, this table shows where its sidebar pa
 | Governance > User Management (Account Center) | **Admin > User Management** |
 | Admin > Spaces, Configurations, Account & Billing (Account Center) | **Admin > Spaces**, **Configurations**, **Account and Billing** |
 
-{/* REVIEW (2026-11-06): the previous interface also has Settings > Deployment Engines (space and Account Center) and Design > Workflows (Account Center). The current sidebar has no entry for either, although the routes /<space>/settings/deployment_engines, /admin/deployment_engines, and /admin/workflows still exist in the frontend. Ask Yaniv where these pages live now (or whether they are retired) and add rows for them. */}
+{/* REVIEW (2026-11-06): the previous interface also has Settings > Deployment Engines (space and Account Center) and Design > Workflows (Account Center). The current sidebar has no entry for either, although the routes /<space>/settings/deployment_engines, /admin/deployment_engines, and /admin/workflows still exist in the frontend. Ask where these pages live now (or whether they are retired) and add rows for them. */}

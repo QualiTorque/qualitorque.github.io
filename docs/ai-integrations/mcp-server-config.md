@@ -1,7 +1,5 @@
 # Connect via MCP Server Config
 
-{/* REVIEW (2026-10-30): the AI Integrations panel in next still downloads Stack Automation-named files (stack-automation-mcp.json, stack-automation-mcp-codex.sh, stack-automation-skills.zip, stack-automation.vsix), registers the MCP server as `stack-automation`, exports SA_TOKEN, and links to stackautomation.cisco.com docs. Bug filed for Yaniv; this page uses the Torque names the fix is expected to produce. Re-check the panel before cutover. */}
-
 Use this option to connect **any MCP-compatible client** to Torque — including
 **Claude Code (CLI)**, the **Claude Code config file**, **Cursor**, **Windsurf**, and other
 tools that support MCP servers. It's the most flexible path: one server definition that you

@@ -59,4 +59,4 @@ When the generated blueprint is missing details you need - such as the cluster n
 
 Torque validates every blueprint and displays errors next to the blueprint's name. Launch the blueprint from **Self-Service** to make sure it runs as expected.
 
-{/* REVIEW (2026-10-30): the classic page described editing the auto-generated YAML inside Torque (Copy / Download / Save Changes) with images edit-blueprint.png and blueprint-errors.png. Confirm with Yaniv whether the generated YAML of a wrapped asset can still be viewed or downloaded in next; the images are on the recapture list. */}
+{/* REVIEW (2026-10-30): the classic page described editing the auto-generated YAML inside Torque (Copy / Download / Save Changes) with images edit-blueprint.png and blueprint-errors.png. Confirm whether the generated YAML of a wrapped asset can still be viewed or downloaded in next; the images are on the recapture list. */}
