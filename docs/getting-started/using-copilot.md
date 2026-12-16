@@ -13,7 +13,7 @@ Copilot can answer questions about your inventory and environments, author and e
 
 Whether you see the **Copilot** icon depends on your role. The AI engine that powers Copilot is chosen in **Admin > Configurations > Copilot Settings**. See [Copilot Settings](/admin-guide/configurations#4-copilot-settings).
 
-{/* REVIEW (2026-11-06): the panel header, Open in New Tab, chat rename/delete, the composer modes, approvals, and the inline launch and monitoring cards are taken from the frontend bundle; no chat was started to verify them. Confirm with new ui. */}
+{/* <!-- REVIEW (2026-11-06): the panel header, Open in New Tab, chat rename/delete, the composer modes, approvals, and the inline launch and monitoring cards are taken from the frontend bundle; no chat was started to verify them. Confirm with new ui. --> */}
 
 ## Opening Copilot
 
