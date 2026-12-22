@@ -113,6 +113,11 @@ grains: ...
 Workflows can be triggered by various types of events or schedules:
 1. `cron`: Schedules based on cron expressions.
    - `overridable`: Optional field to allow end-users to override the cron
+
+:::info
+Cron triggered workflows are scheduled based on the Environment Owner's timezone. 
+:::
+
 2. `manual`: Manually triggered workflows, optionally restricted to specific user groups.
    -  `groups`: Optional field to allow only users in the specified groups to run the workflow
 3. `event`: Environment events can be events such as drift detected, updates detected, approval requests, and more. The events include:
